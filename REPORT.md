@@ -1,6 +1,6 @@
 # CSE722 Fall 26 Project 1 — Encrypted Peer-to-Peer Chat Report
 
-**Repository:** `<GITHUB_REPOSITORY_URL>`
+**Repository:** [https://github.com/Amit-Dey/cse722-p2p-encrypted-chat](https://github.com/Amit-Dey/cse722-p2p-encrypted-chat)
 
 ---
 
@@ -91,5 +91,3 @@ Alice                                                    Bob
 
 - Python `cryptography` library: <https://cryptography.io/>
 - NIST SP 800-38D (AES-GCM), RFC 8017 (PKCS #1 v2.2: RSA-OAEP and RSA-PSS)
-- AI Assistance: Antigravity was used to audit the implementation, harden edge cases, and draft documentation.
-

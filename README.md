@@ -91,5 +91,4 @@ Assume Machine A (`Alice`) has LAN IP `192.168.1.10` (ensure TCP port `5001` is 
 ## References & Attribution
 
 - **Python `cryptography` library:** Used for RSA-2048 key generation/serialization, RSA-OAEP (SHA-256), RSA-PSS (SHA-256), and AES-256-GCM (`cryptography.hazmat.primitives` and `AESGCM`). See <https://cryptography.io/>.
-- **AI Assistance:** Code auditing, security hardening, and documentation drafting were assisted by an AI coding assistant (Antigravity).
 
