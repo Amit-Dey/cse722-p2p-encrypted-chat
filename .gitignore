@@ -1,0 +1,19 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime identity keys, trust stores, and audit logs
+data/
+data_*/
+*.pem
+known_peers.json
+security_events.log
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+
