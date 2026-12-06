@@ -2,6 +2,9 @@
 
 A Python peer-to-peer TCP chat application demonstrating clear-text messaging, long-term RSA-2048 identity keys with SHA-256 fingerprint verification, authenticated AES-256 key exchange (RSA-OAEP + RSA-PSS), and AES-256-GCM encrypted messaging.
 
+- **Project Report (PDF):** [CSE722_Fall_26_Project_1_Report.pdf](CSE722_Fall_26_Project_1_Report.pdf)
+- **Environment:** Tested on Ubuntu Linux, Python 3.14.
+
 ## Project Structure
 
 - `main.py` — CLI entry point and argument parser (`--name`, `--host`, `--port`, `--data-dir`, `--connect`, `--no-color`, `--require-oob-verify`)
@@ -81,12 +84,30 @@ Assume Machine A (`Alice`) has LAN IP `192.168.1.10` (ensure TCP port `5001` is 
 | `/help` | — | Show available commands |
 | `/quit` | — | Shut down cleanly |
 
+## Demo Flow
+
+Run these commands in order after launching Alice (`--port 5001`) and Bob (`--port 5002`) with `--require-oob-verify`:
+
+1. `/fingerprint` on both clients (Step ii)
+2. `/connect 127.0.0.1 5001` on Bob (Step iii)
+3. `/clear <message>` from Bob, then `/clear <message>` from Alice (Step iv)
+4. `/exchange-pubkeys` on Alice, then `/verify <8+_hex_chars>` on both clients (Step v)
+5. `/exchange-aes` on Alice (Step vi — receiver prints `[PASS 1/5]`–`[PASS 5/5]`)
+6. `/enc <message>` from Alice, then `/enc <message>` from Bob (Step vii)
+
+## Troubleshooting
+
+- **Port already in use (`Address already in use`):** Another instance or process is bound to `5001`/`5002`. Check with `ss -tlnp | grep -E '5001|5002'` or pass a different `--port`.
+- **LAN connection refused / timed out:** Ensure the listener uses `--host 0.0.0.0` and allow TCP port `5001` through the host firewall (e.g., `sudo ufw allow 5001/tcp`).
+- **Python version / missing `cryptography`:** Requires **Python 3.10+** (`Tested on Ubuntu Linux, Python 3.14`). Activate your venv (`source .venv/bin/activate`) and run `pip install -r requirements.txt`.
+
 ## Packet Capture Verification (`tcpdump` / Wireshark)
 
 - **Capture interface:** `lo` (loopback) or active LAN interface (`wlp2s0` / `enp0s25` / `eth0`).
 - **`tcpdump` command:** `sudo tcpdump -i lo -A -nn tcp port 5001` (or Wireshark display filter `tcp.port == 5001 && tcp.len > 0`).
-- **Step (iv) (`CLEAR_TEXT`):** The JSON payload `"type": "CLEAR_TEXT"` and `"text": "..."` are visible in plaintext on the wire (see [screenshots/step4_cleartext.png](screenshots/step4_cleartext.png)).
-- **Step (vii) (`ENCRYPTED_MSG`):** Subsequent frames contain `"type": "ENCRYPTED_MSG"`, `"session_id"`, `"seq"`, `"nonce_b64"`, and `"ciphertext_b64"` (AES-256-GCM ciphertext + 128-bit tag); the plaintext message is not visible on the wire (see [screenshots/step7_encrypted.png](screenshots/step7_encrypted.png)).
+- **Step (iv) (`CLEAR_TEXT`):** The JSON payload `"type": "CLEAR_TEXT"` and `"text": "..."` are visible in plaintext on the wire ([screenshots/step4_cleartext.png](screenshots/step4_cleartext.png)).
+- **Steps (v)–(vi) (Consoles):** Public key exchange, OOB `/verify`, and 5-step AES-256 key exchange verification outputs ([screenshots/step5_6_alice_console.png](screenshots/step5_6_alice_console.png), [screenshots/step5_6_bob_console.png](screenshots/step5_6_bob_console.png)).
+- **Step (vii) (`ENCRYPTED_MSG` & Key Exchange):** `PUBKEY_EXCHANGE` / `SESSION_KEY_EXCHANGE` ([screenshots/step7_encrypted_1.png](screenshots/step7_encrypted_1.png)) and `SESSION_KEY_ACK` + bidirectional `ENCRYPTED_MSG` frames containing `"session_id"`, `"seq"`, `"nonce_b64"`, and `"ciphertext_b64"` with no plaintext visible ([screenshots/step7_encrypted_2.png](screenshots/step7_encrypted_2.png)).
 
 ## References & Attribution
 

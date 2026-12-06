@@ -67,12 +67,19 @@ Alice                                                    Bob
 ### 3.1 Step (iv) — Clear-Text Packet Capture
 ![Step 4 Clear-Text Packet Capture](screenshots/step4_cleartext.png)
 
-*Caption:* `tcpdump -i lo -A -nn tcp port 5001` capture of a Step (iv) `CLEAR_TEXT` frame. The JSON payload (`"type": "CLEAR_TEXT"`, `"text": "..."`) is transmitted unencrypted and is directly readable in ASCII on the wire.
+*Caption:* `tcpdump -i lo -A -nn tcp port 5001` capture of Step (iv) `CLEAR_TEXT` frames in both directions. The JSON payload (`"type": "CLEAR_TEXT"`, `"text": "..."`) is transmitted unencrypted and is directly readable in ASCII on the wire.
 
-### 3.2 Step (vii) — Encrypted Packet Capture
-![Step 7 Encrypted Packet Capture](screenshots/step7_encrypted.png)
+### 3.2 Steps (v)–(vi) — Alice & Bob Console Verification
+![Alice Console Steps 5-6](screenshots/step5_6_alice_console.png)
+![Bob Console Steps 5-6](screenshots/step5_6_bob_console.png)
 
-*Caption:* `tcpdump -i lo -A -nn tcp port 5001` capture of a Step (vii) `ENCRYPTED_MSG` frame. Only non-secret framing metadata (`"session_id"`, `"seq"`, `"nonce_b64"`) and Base64-encoded AES-256-GCM ciphertext + 128-bit authentication tag (`"ciphertext_b64"`) are visible; the plaintext message is confidential.
+*Caption:* Alice and Bob console transcripts showing `/exchange-pubkeys`, out-of-band `/verify <prefix>`, `/exchange-aes`, Bob's `[PASS 1/5]`–`[PASS 5/5]` verification steps, and bidirectional `/enc` messaging (`session=cfc4a254c0a64f26`).
+
+### 3.3 Step (vi)–(vii) — Key Exchange & Encrypted Packet Captures
+![Step 7 Key Exchange Capture](screenshots/step7_encrypted_1.png)
+![Step 7 Encrypted Messages Capture](screenshots/step7_encrypted_2.png)
+
+*Caption:* `tcpdump -i lo -A -nn tcp port 5001` captures of `PUBKEY_EXCHANGE` / `SESSION_KEY_EXCHANGE` (`screenshots/step7_encrypted_1.png`) and `SESSION_KEY_ACK` + bidirectional `ENCRYPTED_MSG` frames (`screenshots/step7_encrypted_2.png`). Only framing metadata (`"session_id"`, `"seq"`, `"nonce_b64"`) and Base64-encoded AES-256-GCM ciphertext + 128-bit authentication tag (`"ciphertext_b64"`) are visible; the plaintext message is confidential.
 
 ---
 
